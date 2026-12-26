@@ -46,6 +46,10 @@ flowchart LR
 
 The pictures are drawn from the 3D model. The cable and the bars are shown short, and the probes closer together than in a thick pour. They show the [circuit board](#circuit-board); a hand-wired unit has the two radio boards stacked and loose resistors instead. Small details on the bought parts are simplified, and yours may look different.
 
+![Top and bottom of the circuit board](docs/images/pcb.png)
+
+![The board with the radio boards on it](docs/images/pcb_assembled.png)
+
 ## How it works
 
 Cement gives off heat while it hardens. In a thick pour the heat in the middle cannot get out, while the surface cools in the air. Two things can then go wrong:
@@ -162,9 +166,7 @@ Some probes have other wire colors, so check the seller's page. The radio board 
 
 ## Circuit board
 
-![Top and bottom of the circuit board](docs/images/pcb.png)
-
-![The board with the radio boards on it](docs/images/pcb_assembled.png)
+The pictures of the board are [further up, beside the other pictures of the product](#how-it-fits-together).
 
 The board replaces the wiring above. The radio boards are the same bought ones, and the program does not change. The pictures of the radio boards are simplified.
 
