@@ -2,8 +2,8 @@
 
 A small solar box that you can print and build yourself. It follows **the temperature inside fresh concrete** while it hardens. Two cheap probes are cast into the pour, one in the middle and one near the surface. It warns when the inside gets too hot, or too much warmer than the outside, because that is when thick concrete cracks. The box comes off afterwards and moves on to the next pour. It sends by LoRa to a [receiver](https://github.com/boodskap/lora-receiver) or to a LoRaWAN gateway, and the receiver can pass the readings on to [Boodskap](https://boodskap.io), an IoT platform.
 
-> [!IMPORTANT]
-> This is a proof of concept. The program compiles for the board and its logic is tested on a computer, but nothing has been printed, wired, run on a real board or cast in concrete yet. Have someone qualified check the design, the wiring and the fitting before you use it. Companies are welcome to take it further: see [To make this a product](#to-make-this-a-product).
+> [!NOTE]
+> This is an open-source prototype, shared for you to build, learn from and improve. The programs are tested on a computer, and trying them on real boards is the next step. Please review the design for your own needs and use it at your own discretion. If you build one, we'd love to hear how it goes. Companies are welcome to take it further: see [To make this a product](#to-make-this-a-product).
 
 **Who it is for:** builders, ready-mix and precast plants, bridge and road works, dam and water works, wind turbine foundations, and the engineers and laboratories that look after them. It suits thick pours, such as raft foundations, pile caps, pier caps and transfer beams.
 
