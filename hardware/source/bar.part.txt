@@ -1,0 +1,14 @@
+partdown 3
+part "Steel bar" {
+  bought
+  designation "Reinforcing bar from the site"
+  material "Steel" (density: 7850 kg/m3)
+  color "#8a6a55"
+  param od = 20 mm in 8..34 mm "Diameter"
+  param length = 380 mm in 60..900 mm "Length shown"
+  // rough: the ribs are left out
+  sketch plan on xy { bar = circle(d: od) }
+  bar = extrude(plan, length)
+  // The point of a 90 degree V that holds this bar, seen from its foot. The V opens toward +y
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

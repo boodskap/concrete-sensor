@@ -1,0 +1,54 @@
+partdown 3
+part "Probe clip" {
+  use probe = part("probe.part")
+  material "PETG"
+  color "#e0702f"
+  made by print(walls: 4, infill: 60)
+  or made by print(walls: 4, infill: 60), material "ASA"
+
+  param play = 0.6 mm in 0.3..1 mm "Play around the probe"
+  param stick_out = 15 mm in 8..20 mm "Bare probe beyond the arm"
+  param cable_room = 16 mm in 12..24 mm "Room for the cable to turn up"
+  param tall = 24 mm in 20..34 mm "Height on the bar"
+  param wall = 3.5 mm in 2.4..5 mm "Wall beside the probe"
+  let arm_w = probe.d + play + 2 * wall
+  let floor_t = 5.5 mm
+  let arm_h = floor_t + probe.d
+  let back = 9 mm
+  let arm_end = back + cable_room + probe.long - stick_out
+
+  // Block with a V for a reinforcing bar from 8 to 25 mm. It lies on its lower end to print
+  sketch block_plan on xy {
+    block = polygon([[-10 mm, -13 mm], [0, -13 mm], [back, -arm_w / 2], [back, arm_w / 2], [0, 13 mm], [-10 mm, 13 mm]], corner: [1 mm, 3 mm, 1 mm, 1 mm, 3 mm, 1 mm]) - polygon([[0, 0], [-11 mm, 11 mm], [-11 mm, -11 mm]])
+  }
+  block = extrude(block_plan, tall)
+  // Arm that carries the probe away from the bar, because steel leads heat and would spoil the reading
+  sketch arm_plan on xy { arm = rect(arm_end - 4 mm, arm_w, center: [(arm_end + 4 mm) / 2, 0], corner: 2 mm) }
+  arm = extrude(arm_plan, arm_h)
+  // Two cheeks beside the cable stiffen the arm where falling concrete bends it most
+  sketch cheek_plan on xz(arm_w / 2) { cheek = polygon([[4 mm, 1 mm], [4 mm, tall], [back + 1 mm, tall], [back + cable_room + 13 mm, arm_h], [back + cable_room + 13 mm, 1 mm]]) }
+  cheeks = extrude(cheek_plan, arm_w, down: true)
+  // Trough for the steel tip. It ends short of the block, so that the cable can turn up there
+  sketch trough_plan on yz(arm_end + 1 mm) {
+    round_floor = circle(d: probe.d + play, center: [0, floor_t + probe.d / 2])
+    open_top = rect(probe.d + play, 12 mm, center: [0, floor_t + probe.d / 2 + 6 mm])
+  }
+  trough = cut(trough_plan, depth: arm_end + 1 mm - back - cable_room)
+  // The cable leaves the steel here and goes up along the bar. A shallow ramp keeps it off sharp edges
+  sketch bay_plan on xy(tall) { bay = rect(cable_room + 2 mm, probe.d + play, center: [back + cable_room / 2 + 1 mm, 0]) }
+  bay = cut(bay_plan, depth: tall - floor_t)
+  // Two tunnels through the block for cable ties or binding wire round the bar
+  sketch tie_plan on xz(14 mm) {
+    low = rect(2.2 mm, 5 mm, center: [3.6 mm, 5.5 mm])
+    high = rect(2.2 mm, 5 mm, center: [3.6 mm, tall - 5.5 mm])
+  }
+  bar_ties = cut(tie_plan, depth: 28 mm)
+  // Notches that keep the two small ties over the probe from sliding
+  sketch notch_plan on xy(tall) { notches = repeat(rect(4 mm, 1.2 mm), at: [[back + cable_room + 17 mm, arm_w / 2], [back + cable_room + 17 mm, -arm_w / 2], [arm_end - 5 mm, arm_w / 2], [arm_end - 5 mm, -arm_w / 2]]) }
+  notches = cut(notch_plan, depth: tall + 1 mm)
+
+  // The point of the V: a bar's middle lies half its diameter times the root of 2 from here
+  frame vee = place(origin: [0, 0, floor_t + probe.d / 2], z: [0, 0, 1], x: [1, 0, 0])
+  frame probe_seat = place(origin: [back + cable_room, 0, floor_t + probe.d / 2], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(block.bottom, at: [2 mm, -9 mm])
+}

@@ -1,0 +1,65 @@
+{
+ "title": "Clip: pushed down",
+ "format": "5.159",
+ "target": 2,
+ "body": "core_clip",
+ "inputs": [
+  "core_probe.long",
+  "core_probe.d"
+ ],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=d1rkhcut2166136261;axis=z;parts=4q21q,1,0 5gjkq,1,0 acm94,1,0 bo0cc,2,1 bvfjw,1,0 ddtuj,1,0 eg1sx,1,0 f15ex,1,0 fw2b1,1,0 i603r,1,0 mjtdy,1,0 n3jws,1,0 ojxsz,1,0 rvfg0,1,0 rxiwf,1,0 stak5,1,0 uojy0,5,0 x6cjd,2,1 xv9kv,4,0;bo0cc:contact=-10,60,25,60 -13,13,-3,3 0,24,5.5,11.5;x6cjd:contact=-10,60,-10,-2.1 -13,13,-5,5 0,24,0,24;x6cjd:material=Steel;core_probe.long @ core_probe.long:mm1:50 @ core_probe.long=50;core_probe.d @ core_probe.d:mm1:6 @ core_probe.d=6;bo0cc:layout=600,30,50,0,38.5,70,26,24;#=1cyn7yo",
+  "touches": "0=0;1=0;2=0.49;2:x6cjd=0.49;3=0.52;3:x6cjd=0.52;4=0",
+  "strength": "formed=",
+  "answer": "source=d1rkhcut2166136261;axis=z;solid=1427644636;strength=2274956258;up=[0,0,1];asked=2204210739;seconds=8",
+  "edges": "wv9rlx=x 60~60 60~60 near min:60 min:60,y 0~0 -4.3~4.3 median min0:-3.3 max:4.3,z 2~2 0~10 middle min0:3.7 min:0|trough concave [-1,0,0] from [25,-3.3,5.2] to [60,3.3,8.5] 0t7z-lpm3-150-@qf30"
+ },
+ "partBox": [
+  [-10,-13,0],
+  [60,13,24]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "loadDuration": 0,
+ "temperature": "40 °C",
+ "clamps": [
+  {
+   "name": "Low tie",
+   "faces": [
+    "bar_ties flat [1,0,0] from [2.5,-11.28,3] to [2.5,11.28,8] 0t7z-m3x4-100-w8vu-@sr62"
+   ]
+  },
+  {
+   "name": "High tie",
+   "faces": [
+    "bar_ties flat [1,0,0] from [2.5,-11.28,16] to [2.5,11.28,21] 0t7z-bt4j-100-x3ee-@4n9g"
+   ]
+  },
+  {
+   "name": "Bar left",
+   "faces": [
+    "block flat [-0.71,-0.71,0] from [-10,0,0] to [0,10,24] 0t7z-lpm3-141-@hbl9"
+   ],
+   "rests": true
+  },
+  {
+   "name": "Bar right",
+   "faces": [
+    "block flat [-0.71,0.71,0] from [-10,-10,0] to [0,0,24] 0t7z-lpm3-141-@f4xb"
+   ],
+   "rests": true
+  }
+ ],
+ "forces": [
+  {
+   "name": "Push on the arm",
+   "faces": [
+    "arm flat [1,0,0] from [60,-4.8,0] to [60,4.8,11.5] 0t7z-lpm3-67-@fgmz"
+   ],
+   "spot": ["60 mm",0,"2.75 mm"],
+   "force": [0,0,"-50 N"],
+   "supports": false
+  }
+ ]
+}

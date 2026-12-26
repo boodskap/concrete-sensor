@@ -1,0 +1,56 @@
+{
+ "model": "model.json", "out": "out",
+ "looks": {"tray": "teal", "shelf": "blue", "panel": "solar_panel", "battery": "lipo", "radio": "pcb_black", "lora": "pcb_black", "board": "pcb", "*_clip": "orange", "*_probe": "steel", "battery_plug": "cream", "solar_plug": "cream", "heat_plug": "cream", "probe_plug": "cream", "line_plug": "dark", "heat_switch": "cream", "gland": "dark", "cable": "black", "post": "steel", "stake": "steel"},
+ "cutaway": {
+  "cut": ["base", "hood", "tray", "shade", "spacers", "wire_sleeve", "shelf", "panel", "gland", "concrete"],
+  "plane": {"axis": "y", "at": 0, "remove": "-"},
+  "view": [0.4, -1, 0.22],
+  "scene": [
+   {"name": "concrete", "box": [250, 220, 200], "at": [-15, 20, -212], "look": "#b4b1a9"},
+   {"name": "wire_core", "cylinder": [1.9, 90], "axis": "z", "at": [-41, -9.5, -163], "look": "black"},
+   {"name": "wire_surface", "cylinder": [1.9, 32], "axis": "z", "at": [-47, 0, -134], "look": "black"},
+   {"name": "wire_core_2", "cylinder": [1.9, 45], "axis": "x", "at": [-20.5, -9.5, -118], "look": "black"},
+   {"name": "wire_surface_2", "cylinder": [1.9, 49], "axis": "x", "at": [-23, 0, -119.5], "look": "black"},
+   {"name": "wire_up", "cylinder": [3, 16], "axis": "z", "at": [0, 0, -112], "look": "black"}
+  ],
+  "labels": {
+   "panel": ["Solar panel", "charges the battery", "r"],
+   "hood": ["Printed hood", "sheds rain", "l"],
+   "board": ["Circuit board", "powers and reads the probes", "l"],
+   "lora": ["XIAO + LoRa radio", "sends the temperatures", "r"],
+   "battery": ["LiPo battery", "under the tray", "r"],
+   "shelf": ["Shelf", "on a bar or the formwork", "r"],
+   "line_plug": ["Waterproof plug", "the case comes off here", "l"],
+   "post": ["Upright bar", "two cable ties", "r"],
+   "surface_probe": ["Outer probe", "near the surface", "r"],
+   "core_probe": ["Inner probe", "in the middle", "r"],
+   "surface_clip": ["Probe clip", "keeps the probe off the steel", "l"],
+   "stake": ["Short steel bar", "tied to the reinforcement", "l"]
+  }
+ },
+ "exploded": {
+  "hide": ["post"],
+  "view": [0.6, -1, 0.5],
+  "rows": ["panel", "shade", ["spacers", "wire_sleeve"], "hood", ["radio", "lora"], ["battery_plug", "solar_plug", "heat_plug", "probe_plug"], "board", "tray", ["battery", "heat_switch"], "base", "shelf", "gland", "cable", "line_plug", ["stake", "core_clip", "surface_clip", "core_probe", "surface_probe"]],
+  "labels": {
+   "panel": ["Solar panel", "5 V, 60 mA, 68 × 37 mm"],
+   "shade": ["Sunshade", "printed"],
+   "spacers": ["Spacers, wire sleeve", "printed, air gap for cooling"],
+   "hood": ["Hood", "printed"],
+   "radio": ["XIAO nRF52840", "runs the program", "r"],
+   "lora": ["LoRa radio", "Wio-SX1262, same kit", "l"],
+   "board": ["Circuit board", "hardware/pcb", "r"],
+   "tray": ["Tray", "printed"],
+   "battery": ["LiPo battery", "500 mAh, protected"],
+   "heat_switch": ["Heat switch", "KSD9700, 40 °C, N/C"],
+   "base": ["Base", "printed"],
+   "shelf": ["Shelf", "printed"],
+   "gland": ["Cable gland", "PG9, with its nut"],
+   "cable": ["Cable tail", "4 cores, 2 m"],
+   "line_plug": ["Plug pair", "4 pins, waterproof"],
+   "surface_probe": ["Two probes", "DS18B20, 6 × 50 mm steel"],
+   "core_clip": ["Two probe clips", "printed"],
+   "stake": ["Short steel bar", "from the site"]
+  }
+ }
+}

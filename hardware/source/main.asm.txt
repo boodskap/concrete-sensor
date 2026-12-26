@@ -1,0 +1,82 @@
+partdown 3
+assembly "Solar concrete temperature sensor" {
+  param post_d = 20 mm in 12..32 mm "Bar or post that carries the case"
+  param stake_d = 10 mm in 8..16 mm "Bar that carries the probes"
+  param slab_top = 112 mm in 100..200 mm "Case above the concrete"
+  param core_depth = 100 mm in 60..150 mm "Depth of the inner probe"
+  param surface_depth = 40 mm in 25..60 mm "Depth of the outer probe"
+  use base = part("base.part", cable_d: 8.5 mm)
+  use hood = part("hood.part")
+  use tray = part("tray.part")
+  use shade = part("shade.part")
+  use spacers = part("spacer.part", copies: 4)
+  use wire_sleeve = part("spacer.part", bore: 4 mm)
+  use shelf = part("shelf_mount.part")
+  use gland = part("gland.part")
+  use cable = part("cable.part")
+  use battery = part("battery.part")
+  use heat_switch = part("heat_switch.part")
+  use board = part("circuit_board.part")
+  use radio = part("radio.part")
+  use lora = part("lora.part")
+  use battery_plug = part("socket.part", x: 5.9 mm, y: 4.5 mm, z: 6 mm)
+  use solar_plug = part("socket.part")
+  use heat_plug = part("socket.part", x: 9.9 mm)
+  use probe_plug = part("socket.part", x: 12.4 mm)
+  use post = part("bar.part", od: post_d, length: 380 mm)
+  use line_plug = part("plug_pair.part")
+  use stake = part("bar.part", od: stake_d, length: 166 mm)
+  use core_clip = part("probe_clip.part")
+  use core_probe = part("probe.part")
+  use surface_clip = part("probe_clip.part")
+  use surface_probe = part("probe.part")
+  use panel = part("panel.part")
+
+  joint hood_on = fixed(base.home, hood.home, same_way: true)
+  joint tray_on = fixed(base.home, tray.home, same_way: true)
+  joint spacers_on = fixed(hood.posts, spacers.foot)
+  joint sleeve_on = fixed(hood.wire_seat, wire_sleeve.foot)
+  joint shade_on = fixed(wire_sleeve.head, shade.seat)
+  joint panel_on = fixed(shade.panel_seat, panel.foot)
+
+  // The shelf goes on a wall with four screws, or on an upright bar or post with two cable ties
+  joint shelf_on = fixed(base.home, shelf.seat, same_way: true)
+  frame post_at = place(origin: [0, 38 mm + post_d / 2 * sqrt(2), -slab_top - 180 mm], z: [0, 0, 1])
+  joint post_in = fixed(post_at, post.foot, same_way: true)
+  joint gland_on = fixed(shelf.gland_seat, gland.foot)
+  frame cable_at = place(origin: [0, 0, -1 mm], z: [0, 0, 1])
+  joint cable_in = fixed(cable_at, cable.top, same_way: true)
+
+  joint line_plug_in = fixed(cable.end, line_plug.top, same_way: true)
+
+  // In the pour: a short bar tied to the reinforcement, ending 24 mm under the surface so that nothing sticks up, with one clip deep inside and one near the surface
+  frame stake_at = place(origin: [-70 mm, 0, -slab_top - 190 mm], z: [0, 0, 1])
+  joint stake_in = fixed(stake_at, stake.foot, same_way: true)
+  frame core_at = place(origin: [-70 mm + stake_d / 2 * sqrt(2), 0, -slab_top - core_depth], z: [0, 0, 1], x: [1, 0, 0])
+  joint core_clip_on = fixed(core_at, core_clip.vee, same_way: true)
+  joint core_probe_in = fixed(core_clip.probe_seat, core_probe.cable_end, same_way: true)
+  frame surface_at = place(origin: [-70 mm + stake_d / 2 * sqrt(2), 0, -slab_top - surface_depth], z: [0, 0, 1], x: [1, 0, 0])
+  joint surface_clip_on = fixed(surface_at, surface_clip.vee, same_way: true)
+  joint surface_probe_in = fixed(surface_clip.probe_seat, surface_probe.cable_end, same_way: true)
+
+  frame battery_at = place(origin: [0, 0, 9.75 mm], z: [0, 0, 1])
+  frame switch_at = place(origin: [21.9 mm, 0, 9.75 mm], z: [0, 0, 1])
+  joint battery_in = fixed(battery_at, battery.foot)
+  joint switch_in = fixed(switch_at, heat_switch.foot)
+
+  // The circuit board lies on 2.5 mm foam tape, clear of its soldered pins
+  frame board_at = place(origin: [0, 0, 19.85 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame radio_at = place(origin: [20.3 mm, 9.6 mm, 21.45 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame lora_at = place(origin: [20.3 mm, -9 mm, 21.45 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame battery_plug_at = place(origin: [-14.3 mm, 14.6 mm, 21.45 mm], z: [0, 0, 1])
+  frame solar_plug_at = place(origin: [-6.55 mm, 14.9 mm, 21.45 mm], z: [0, 0, 1])
+  frame heat_plug_at = place(origin: [3.1 mm, 14.9 mm, 21.45 mm], z: [0, 0, 1])
+  frame probe_plug_at = place(origin: [-6.85 mm, 5.6 mm, 21.45 mm], z: [0, 0, 1])
+  joint board_in = fixed(board_at, board.home, same_way: true)
+  joint radio_in = fixed(radio_at, radio.foot, same_way: true)
+  joint lora_in = fixed(lora_at, lora.foot, same_way: true)
+  joint battery_plug_in = fixed(battery_plug_at, battery_plug.foot)
+  joint solar_plug_in = fixed(solar_plug_at, solar_plug.foot)
+  joint heat_plug_in = fixed(heat_plug_at, heat_plug.foot)
+  joint probe_plug_in = fixed(probe_plug_at, probe_plug.foot)
+}

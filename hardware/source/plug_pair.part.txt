@@ -1,0 +1,13 @@
+partdown 3
+part "Waterproof plug" {
+  bought
+  designation "4-pin waterproof plug and socket with wires, IP65 or better, screw ring"
+  mass 24 g
+  color "#33373a"
+  // rough: sizes differ between sellers, only its look is drawn
+  sketch half on xz {
+    outline = polygon([[0, 0], [7.5 mm, 0], [7.5 mm, -20 mm], [10 mm, -21 mm], [10 mm, -36 mm], [7 mm, -37 mm], [7 mm, -52 mm], [4 mm, -58 mm], [0, -58 mm]])
+  }
+  body = revolve(half, axis: y)
+  frame top = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

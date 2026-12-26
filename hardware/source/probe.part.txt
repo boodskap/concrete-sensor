@@ -1,0 +1,14 @@
+partdown 3
+part "Temperature probe" {
+  bought
+  designation "DS18B20 waterproof probe, 6 x 50 mm steel tip, 1 m cable"
+  mass 18 g
+  color "#b9bec4"
+  // rough: from the sellers' stated size; the cable is left out
+  param d = 6 mm in 4..8 mm "Tip diameter"
+  param long = 50 mm in 30..60 mm "Tip length"
+  // Lies along +x. The sensor chip sits near the far end
+  sketch plan on yz { tip = circle(d: d) }
+  tip = extrude(plan, long)
+  frame cable_end = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
